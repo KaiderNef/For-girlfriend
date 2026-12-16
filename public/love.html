@@ -1,111 +1,231 @@
-﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xml:lang="vi" xmlns="http://www.w3.org/1999/xhtml">
+﻿<!DOCTYPE html>
+<html lang="vi">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Gửi em ❤️</title>
-    <link type="text/css" rel="stylesheet" href="./file/default.css">
-    <script type="text/javascript" src="./file/jquery.min.js"></script>
-    <script type="text/javascript" src="./file/jscex.min.js"></script>
-    <script type="text/javascript" src="./file/jscex-parser.js"></script>
-    <script type="text/javascript" src="./file/jscex-jit.js"></script>
-    <script type="text/javascript" src="./file/jscex-builderbase.min.js"></script>
-    <script type="text/javascript" src="./file/jscex-async.min.js"></script>
-    <script type="text/javascript" src="./file/jscex-async-powerpack.min.js"></script>
-    <script type="text/javascript" src="./file/functions.js" charset="utf-8"></script>
-    <script type="text/javascript" src="./file/love.js" charset="utf-8"></script>
-    <style type="text/css">
+    <title>Gửi em 🤍</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
         html, body {
             margin: 0;
             padding: 0;
             width: 100%;
             height: 100%;
-            background: #ffe;
+            background: radial-gradient(circle at 72% 35%, #fff6f8 0%, #fbf7f5 52%, #f4ecea 100%);
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Quicksand', sans-serif;
+            color: #3d2c2e;
         }
         #main {
             width: 1100px;
             height: 680px;
             transform-origin: center center;
             flex-shrink: 0;
-        }
-        #wrap {
             position: relative;
+        }
+        #canvas {
+            position: absolute;
+            inset: 0;
             width: 1100px;
             height: 680px;
-            margin: 0 auto;
+            z-index: 1;
         }
-        /* Căn chỉnh lại vị trí & kích thước chữ lời nhắn cho cân đối bên trái */
-        #text {
-            width: 450px;
-            height: 400px;
-            left: 55px;
-            top: 85px;
+        /* Màn hình chạm mở đầu tối giản, sang trọng */
+        #intro-overlay {
             position: absolute;
+            inset: 0;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: opacity 0.8s ease, transform 0.8s ease;
         }
-        #code {
-            display: none;
-            font-size: 18px;
-            line-height: 32px;
-            font-weight: 500;
+        #intro-overlay.hide {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.06);
         }
-        /* Căn chỉnh lại hộp đồng hồ đếm ngày */
+        .seal-btn {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #ffffff 0%, #fdf2f4 65%, #f5dce2 100%);
+            border: 1.5px solid rgba(212, 150, 165, 0.55);
+            box-shadow: 0 12px 35px rgba(184, 93, 111, 0.16), inset 0 0 16px rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulseSeal 2.6s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+        #intro-overlay:hover .seal-btn {
+            transform: scale(1.08);
+        }
+        @keyframes pulseSeal {
+            0%, 100% { box-shadow: 0 12px 35px rgba(184, 93, 111, 0.16), 0 0 0 0 rgba(219, 138, 156, 0.35); }
+            50% { box-shadow: 0 16px 40px rgba(184, 93, 111, 0.24), 0 0 0 16px rgba(219, 138, 156, 0); }
+        }
+        .seal-hint {
+            margin-top: 16px;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 22px;
+            font-style: italic;
+            font-weight: 600;
+            color: #9e4758;
+            letter-spacing: 0.5px;
+        }
+
+        /* Khung thư bên trái */
+        #letter-box {
+            position: absolute;
+            left: 56px;
+            top: 68px;
+            width: 475px;
+            z-index: 3;
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+            background: rgba(255, 253, 252, 0.82);
+            backdrop-filter: blur(8px);
+            padding: 30px 34px;
+            border-radius: 18px;
+            border: 1px solid rgba(219, 168, 178, 0.45);
+            box-shadow: 0 14px 38px rgba(166, 110, 120, 0.08);
+        }
+        #letter-box.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .letter-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 28px;
+            font-style: italic;
+            font-weight: 700;
+            color: #b85d6f;
+            margin: 0 0 14px 0;
+            line-height: 1.3;
+        }
+        #typed-content {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 22px;
+            line-height: 1.65;
+            font-weight: 600;
+            color: #4a3538;
+            min-height: 215px;
+            white-space: pre-line;
+        }
+        .cursor {
+            display: inline-block;
+            width: 1.5px;
+            height: 20px;
+            background: #b85d6f;
+            vertical-align: middle;
+            margin-left: 2px;
+            animation: blink 0.85s infinite;
+        }
+        @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+        .letter-sign {
+            margin-top: 12px;
+            text-align: right;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 22px;
+            font-style: italic;
+            font-weight: 700;
+            color: #9e4758;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+        .letter-sign.show { opacity: 1; }
+
+        /* Hộp đồng hồ đếm ngày */
         #clock-box {
             position: absolute;
-            left: 55px;
-            top: 525px;
-            font-size: 24px;
-            display: none;
+            left: 56px;
+            top: 515px;
+            z-index: 3;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.9s ease 0.3s, transform 0.9s ease 0.3s;
+            background: rgba(255, 253, 252, 0.85);
+            padding: 14px 26px;
+            border-radius: 16px;
+            border: 1px solid rgba(219, 168, 178, 0.42);
+            box-shadow: 0 10px 28px rgba(166, 110, 120, 0.06);
+        }
+        #clock-box.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .clock-label {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 21px;
+            font-style: italic;
+            font-weight: 600;
+            color: #547361;
         }
         #clock {
-            margin-left: 0;
-            margin-top: 8px;
-            font-size: 22px;
-            color: #333;
+            margin-top: 2px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #6b5356;
         }
         #clock .digit {
-            font-size: 46px;
-            font-weight: bold;
-            color: #d62828;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 38px;
+            font-weight: 700;
+            color: #b85d6f;
+            margin: 0 2px;
         }
     </style>
 </head>
 <body>
     <div id="main">
-        <div id="error">Trình duyệt của bạn không hỗ trợ HTML5. Vui lòng mở bằng Chrome, Safari hoặc Edge nhé!</div>
-        
-        <div id="wrap">
-            <div id="text">
-                <div id="code">
-                    <font color="#D62828">
-                        <span class="say">Gửi em, Bé Na cute bambu phomai ❤️</span><br>
-                        <span class="say">Từ chuyến đi Đà Lạt hôm ấy đến giờ,</span><br>
-                        <span class="say">Cảm ơn em đã luôn bên cạnh và đồng hành cùng anh.</span><br>
-                        <span class="say">Dù công việc có bận rộn thế nào,</span><br>
-                        <span class="say">Chỉ cần nghĩ đến em là anh lại thấy bình yên.</span><br>
-                        <span class="say">Chúc em luôn xinh đẹp, vui vẻ và rạng rỡ mỗi ngày nhé!</span><br>
-                        <span class="say"><span class="space"></span>-- Thương em --</span>
-                    </font>
-                    <br /><br />
-                </div>
+        <!-- Nút mở đầu hình đóa hồng trắng phớt hồng -->
+        <div id="intro-overlay" onclick="startExperience()">
+            <div class="seal-btn">
+                <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+                    <!-- Lá xanh xô thơm -->
+                    <path d="M18 46 C10 42, 10 32, 20 34 C24 35, 25 41, 18 46 Z" fill="#7a9e87"/>
+                    <path d="M46 46 C54 42, 54 32, 44 34 C40 35, 39 41, 46 46 Z" fill="#7a9e87"/>
+                    <!-- Cánh hồng ngoài trắng kem -->
+                    <circle cx="32" cy="30" r="17" fill="#ffffff" stroke="#e8c5cd" stroke-width="1.2"/>
+                    <path d="M32 13 C22 13, 15 21, 16 30 C17 39, 25 46, 32 46 C39 46, 47 39, 48 30 C49 21, 42 13, 32 13 Z" fill="#fff9fa" stroke="#e5b8c2" stroke-width="1"/>
+                    <!-- Lớp cánh giữa phớt hồng -->
+                    <path d="M32 18 C25 18, 20 24, 21 30 C22 36, 27 41, 32 41 C37 41, 42 36, 43 30 C44 24, 39 18, 32 18 Z" fill="#fce4ea" stroke="#dfa7b4" stroke-width="1"/>
+                    <!-- Nhụy xoắn trung tâm -->
+                    <path d="M32 23 C28 23, 25 26, 26 30 C27 34, 30 36, 33 35 C36 34, 38 30, 36 27 C34 24, 30 25, 30 28 C30 30, 32 31, 33 30" stroke="#c96b7e" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                </svg>
             </div>
-
-            <div id="clock-box">
-                <span class="STYLE1"></span><font color="#2B9348" style="font-weight: 600;">Chúng ta đã bên nhau</font>
-                <span class="STYLE1">được...</span>
-                <div id="clock"></div>
-            </div>
-
-            <canvas id="canvas" width="1100" height="680"></canvas>
+            <div class="seal-hint">Chạm vào đóa hồng để mở...</div>
         </div>
+
+        <!-- Khung thư tay bên trái -->
+        <div id="letter-box">
+            <h2 class="letter-title">Gửi em, Bé Na cute bambu phomai 🤍</h2>
+            <div id="typed-content"></div>
+            <div class="letter-sign" id="letter-sign">— Thương em —</div>
+        </div>
+
+        <!-- Đồng hồ đếm ngày -->
+        <div id="clock-box">
+            <div class="clock-label">Chúng ta đã bên nhau được...</div>
+            <div id="clock"></div>
+        </div>
+
+        <!-- Canvas vẽ khóm hoa hồng trắng & hồng nở tự nhiên -->
+        <canvas id="canvas" width="1100" height="680"></canvas>
     </div>
 
     <script>
-    // Tự động co giãn khung 1100x680 vừa khít mọi kích thước màn hình (PC, iPad, Điện thoại)
+    // Co giãn vừa khít mọi màn hình
     function resizeStage() {
         var main = document.getElementById('main');
         var scaleX = window.innerWidth / 1100;
@@ -116,187 +236,459 @@
     window.addEventListener('resize', resizeStage);
     resizeStage();
 
-    (function(){
-        var canvas = $('#canvas');
-        if (!canvas[0].getContext) {
-            $("#error").show();
-            return false;
-        }
+    // Đếm thời gian từ 15/12/2025 (muốn 01/01/2026 thì đổi thành new Date(2026, 0, 1))
+    var START_DATE = new Date(2026, 0, 1, 0, 0, 0);
+    function updateClock() {
+        var now = new Date();
+        var seconds = Math.max(0, Math.floor((now - START_DATE) / 1000));
+        var days = Math.floor(seconds / 86400);
+        seconds %= 86400;
+        var hours = String(Math.floor(seconds / 3600)).padStart(2, '0');
+        seconds %= 3600;
+        var minutes = String(Math.floor(seconds / 60)).padStart(2, '0');
+        var secs = String(seconds % 60).padStart(2, '0');
+        document.getElementById('clock').innerHTML =
+            '<span class="digit">' + days + '</span> ngày ' +
+            '<span class="digit">' + hours + '</span> giờ ' +
+            '<span class="digit">' + minutes + '</span> phút ' +
+            '<span class="digit">' + secs + '</span> giây';
+    }
 
-        var width = 1100;
-        var height = 680;
-        canvas.attr("width", width);
-        canvas.attr("height", height);
-        var opts = {
-            seed: {
-                x: width / 2 - 20,
-                color: "rgb(190, 26, 37)",
-                scale: 2
-            },
-            branch: [
-                [535, 680, 570, 250, 500, 200, 30, 100, [
-                    [540, 500, 455, 417, 340, 400, 13, 100, [
-                        [450, 435, 434, 430, 394, 395, 2, 40]
-                    ]],
-                    [550, 445, 600, 356, 680, 345, 12, 100, [
-                        [578, 400, 648, 409, 661, 426, 3, 80]
-                    ]],
-                    [539, 281, 537, 248, 534, 217, 3, 40],
-                    [546, 397, 413, 247, 328, 244, 9, 80, [
-                        [427, 286, 383, 253, 371, 205, 2, 40],
-                        [498, 345, 435, 315, 395, 330, 4, 60]
-                    ]],
-                    [546, 357, 608, 252, 678, 221, 6, 100, [
-                        [590, 293, 646, 277, 648, 271, 2, 80]
-                    ]]
-                ]] 
-            ],
-            bloom: {
-                num: 700,
-                width: 1080,
-                height: 650,
-            },
-            footer: {
-                width: 1200,
-                height: 5,
-                speed: 10,
+    // Hiệu ứng gõ thư tay mượt mà
+    var MESSAGE_LINES = [
+        "Từ chuyến đi Đà Lạt hôm ấy đến giờ,",
+        "Cảm ơn em đã luôn bên cạnh và đồng hành cùng anh.",
+        "Dù công việc có bận rộn thế nào,",
+        "Chỉ cần nghĩ đến em là anh lại thấy bình yên.",
+        "Chúc em luôn xinh đẹp, vui vẻ và rạng rỡ mỗi ngày nhé!"
+    ];
+
+    function startTyping() {
+        var el = document.getElementById('typed-content');
+        var fullText = MESSAGE_LINES.join("\n");
+        var idx = 0;
+        function step() {
+            if (idx <= fullText.length) {
+                el.innerHTML = fullText.slice(0, idx) + '<span class="cursor"></span>';
+                idx++;
+                setTimeout(step, 34);
+            } else {
+                el.innerHTML = fullText;
+                document.getElementById('letter-sign').classList.add('show');
             }
         }
+        step();
+    }
 
-        var tree = new Tree(canvas[0], width, height, opts);
-        var seed = tree.seed;
-        var foot = tree.footer;
-        var hold = 1;
+    /* =========================================================================
+       VẼ KHÓM HOA HỒNG TRẮNG & HỒNG PHẤN NGHỆ THUẬT TRÊN CANVAS
+       ========================================================================= */
+    var canvas = document.getElementById('canvas');
+    var ctx = canvas.getContext('2d');
 
-        // Xử lý click/chạm chuẩn xác kể cả khi khung hình bị thu nhỏ trên mobile
-        function getCanvasCoords(e) {
-            var rect = canvas[0].getBoundingClientRect();
-            var clientX = e.clientX || (e.originalEvent && e.originalEvent.touches && e.originalEvent.touches[0].clientX);
-            var clientY = e.clientY || (e.originalEvent && e.originalEvent.touches && e.originalEvent.touches[0].clientY);
-            var scaleX = width / rect.width;
-            var scaleY = height / rect.height;
-            return {
-                x: (clientX - rect.left) * scaleX,
-                y: (clientY - rect.top) * scaleY
-            };
+    function mulberry32(a) {
+        return function() {
+            var t = a += 0x6D2B79F5;
+            t = Math.imul(t ^ (t >>> 15), t | 1);
+            t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+    }
+    var rnd = mulberry32(15122025);
+
+    var PALETTES = [
+        // Trắng kem tinh khôi
+        { outer: "#ffffff", mid: "#fdf7f8", inner: "#f7e6ea", core: "#e8bcc6", stroke: "#e4c4cc" },
+        // Trắng ngà phớt hồng
+        { outer: "#fffcfd", mid: "#fbe9ee", inner: "#f4cbd6", core: "#df99ab", stroke: "#dfb4bf" },
+        // Hồng phấn pastel
+        { outer: "#fad4df", mid: "#f4b2c4", inner: "#ea8ca6", core: "#ce6480", stroke: "#d9899e" },
+        // Hồng đào dịu
+        { outer: "#f6c1cf", mid: "#ec9ab0", inner: "#dc7490", core: "#b54c68", stroke: "#c9738a" }
+    ];
+
+    var branches = [];
+    var leaves = [];
+    var roses = [];
+    var fallingPetals = [];
+
+    // Xây dựng cấu trúc cành hồng leo bên phải (từ x = 600 -> 1040, chừa hoàn toàn vùng trái cho thư)
+    function buildRoseBush() {
+        function addBranch(x0, y0, angle, length, width, depth, delay) {
+            var bend = (rnd() - 0.5) * length * 0.36;
+            var x2 = x0 + Math.sin(angle) * length;
+            var y2 = y0 - Math.cos(angle) * length;
+            var x1 = (x0 + x2) / 2 + Math.cos(angle) * bend;
+            var y1 = (y0 + y2) / 2 + Math.sin(angle) * bend;
+
+            branches.push({
+                x0: x0, y0: y0, x1: x1, y1: y1, x2: x2, y2: y2,
+                w: width, delay: delay, dur: 0.55
+            });
+
+            // Thêm lá hồng dọc theo cành
+            if (depth >= 1) {
+                var numLeaves = depth >= 3 ? 2 : 1;
+                for (var i = 0; i < numLeaves; i++) {
+                    var t = 0.35 + rnd() * 0.45;
+                    var lx = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * x1 + t * t * x2;
+                    var ly = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * y1 + t * t * y2;
+                    var side = rnd() < 0.5 ? -1 : 1;
+                    leaves.push({
+                        x: lx, y: ly,
+                        angle: angle + side * (0.65 + rnd() * 0.45),
+                        size: 13 + rnd() * 7,
+                        delay: delay + 0.35 + rnd() * 0.3,
+                        tone: rnd() < 0.5 ? "#698f78" : "#557a64"
+                    });
+                }
+            }
+
+            // Nở hoa hồng tại đầu nhánh & các điểm chia nhánh đẹp
+            if (depth >= 2 && (depth === 4 || rnd() < 0.62)) {
+                var maxR = depth === 4 ? (11 + rnd() * 7) : (15 + rnd() * 8);
+                roses.push({
+                    x: x2, y: y2,
+                    maxR: maxR,
+                    palette: PALETTES[Math.floor(rnd() * PALETTES.length)],
+                    delay: delay + 0.5 + rnd() * 0.5,
+                    rot: rnd() * Math.PI * 2,
+                    swayPhase: rnd() * Math.PI * 2
+                });
+            }
+
+            if (depth >= 4) return;
+            var spread = 0.34 + rnd() * 0.22;
+            var nextLen = length * (0.76 + rnd() * 0.08);
+            var nextW = Math.max(1.2, width * 0.68);
+            addBranch(x2, y2, angle - spread, nextLen, nextW, depth + 1, delay + 0.42);
+            addBranch(x2, y2, angle + spread, nextLen, nextW, depth + 1, delay + 0.46);
         }
 
-        canvas.on("click touchstart", function(e) {
-            var pos = getCanvasCoords(e);
-            if (seed.hover(pos.x, pos.y)) {
-                hold = 0; 
-                canvas.off("click touchstart mousemove");
-                canvas.removeClass('hand');
-            }
-        }).mousemove(function(e){
-            var pos = getCanvasCoords(e);
-            canvas.toggleClass('hand', seed.hover(pos.x, pos.y));
+        // 3 thân chính mọc lên từ chậu/đất ở góc phải dưới (x = 815, y = 665) tạo dáng khóm hồng tự nhiên
+        addBranch(815, 668, -0.22, 165, 6.5, 0, 0.1);
+        addBranch(820, 668, 0.04, 185, 7.2, 0, 0.0);
+        addBranch(825, 668, 0.28, 160, 6.2, 0, 0.15);
+
+        // Sắp xếp bông nhỏ vẽ sau bông lớn để tạo chiều sâu tự nhiên
+        roses.sort(function(a, b) { return b.maxR - a.maxR; });
+    }
+
+    function drawSingleRose(x, y, r, pal, rot) {
+        if (r <= 0.5) return;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+
+        // Bóng đổ cực nhẹ dưới mỗi bông để tách lớp trắng - hồng rõ nét
+        ctx.shadowColor = "rgba(158, 71, 88, 0.14)";
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetY = 2;
+
+        // Lớp 1: 5 cánh ngoài cùng
+        ctx.fillStyle = pal.outer;
+        ctx.strokeStyle = pal.stroke;
+        ctx.lineWidth = 0.65;
+        for (var i = 0; i < 5; i++) {
+            ctx.save();
+            ctx.rotate((i * Math.PI * 2) / 5);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-r * 0.82, -r * 0.35, -r * 0.68, -r * 1.12, 0, -r * 1.02);
+            ctx.bezierCurveTo(r * 0.68, -r * 1.12, r * 0.82, -r * 0.35, 0, 0);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        ctx.shadowColor = "transparent";
+
+        // Lớp 2: 5 cánh giữa xếp so le
+        ctx.fillStyle = pal.mid;
+        for (var j = 0; j < 5; j++) {
+            ctx.save();
+            ctx.rotate((j * Math.PI * 2) / 5 + Math.PI / 5);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-r * 0.6, -r * 0.25, -r * 0.5, -r * 0.82, 0, -r * 0.74);
+            ctx.bezierCurveTo(r * 0.5, -r * 0.82, r * 0.6, -r * 0.25, 0, 0);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // Lớp 3: 3 cánh ôm nụ trong
+        ctx.fillStyle = pal.inner;
+        for (var k = 0; k < 3; k++) {
+            ctx.save();
+            ctx.rotate((k * Math.PI * 2) / 3 + 0.4);
+            ctx.beginPath();
+            ctx.arc(0, -r * 0.22, r * 0.32, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // Tâm nụ xoắn
+        ctx.fillStyle = pal.core;
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+    }
+
+    function drawLeaf(l, scale) {
+        if (scale <= 0.02) return;
+        ctx.save();
+        ctx.translate(l.x, l.y);
+        ctx.rotate(l.angle - Math.PI / 2);
+        ctx.scale(scale, scale);
+
+        ctx.fillStyle = l.tone;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(l.size * 0.45, -l.size * 0.45, l.size, 0);
+        ctx.quadraticCurveTo(l.size * 0.45, l.size * 0.45, 0, 0);
+        ctx.fill();
+
+        // Gân lá mảnh
+        ctx.strokeStyle = "rgba(255,255,255,0.35)";
+        ctx.lineWidth = 0.7;
+        ctx.beginPath();
+        ctx.moveTo(1, 0);
+        ctx.lineTo(l.size * 0.82, 0);
+        ctx.stroke();
+
+        ctx.restore();
+    }
+
+    // Tạo cánh hoa hồng trắng & hồng rơi nhẹ
+    function spawnPetal() {
+        var isWhite = rnd() < 0.5;
+        fallingPetals.push({
+            x: 640 + rnd() * 380,
+            y: 120 + rnd() * 240,
+            vx: -0.35 - rnd() * 0.55,
+            vy: 0.45 + rnd() * 0.55,
+            size: 5 + rnd() * 4.5,
+            rot: rnd() * Math.PI * 2,
+            vRot: (rnd() - 0.5) * 0.04,
+            sway: rnd() * Math.PI * 2,
+            color: isWhite ? "#ffffff" : "#f7bfd0",
+            stroke: isWhite ? "#e8c8d0" : "#e396ad",
+            alpha: 0
         });
+    }
 
-        var seedAnimate = eval(Jscex.compile("async", function () {
-            seed.draw();
-            while (hold) {
-                $await(Jscex.Async.sleep(10));
+    var animStart = null;
+    var started = false;
+
+    // Vẽ bầu trời xanh nhạt ánh bình minh + mây trôi + dãy núi Đà Lạt trùng điệp mờ sương
+    function drawDalatBackdrop(t) {
+        var fade = Math.min(1, t / 1.5); // Hiện dần mượt mà trong 1.5s đầu
+        ctx.save();
+        ctx.globalAlpha = fade;
+
+        // 1. Bầu trời Đà Lạt (xanh pastel rất nhẹ phía trên -> tan vào nền kem hồng phía dưới)
+        var skyGrad = ctx.createLinearGradient(0, 0, 0, 440);
+        skyGrad.addColorStop(0, "rgba(214, 234, 248, 0.58)");
+        skyGrad.addColorStop(0.55, "rgba(242, 244, 248, 0.32)");
+        skyGrad.addColorStop(1, "rgba(251, 247, 245, 0)");
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, 1100, 440);
+
+        // 2. Vầng nắng sớm dịu ở góc phải trên (sau dãy núi)
+        var sunGrad = ctx.createRadialGradient(900, 140, 10, 900, 140, 180);
+        sunGrad.addColorStop(0, "rgba(255, 243, 214, 0.75)");
+        sunGrad.addColorStop(1, "rgba(255, 243, 214, 0)");
+        ctx.fillStyle = sunGrad;
+        ctx.beginPath();
+        ctx.arc(900, 140, 180, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 3. Mây trắng trôi lững lờ (2 đám mây ở tầng cao)
+        function drawCloud(cx, cy, scale) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.scale(scale, scale);
+            ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+            ctx.beginPath();
+            ctx.arc(0, 0, 22, 0, Math.PI * 2);
+            ctx.arc(20, -6, 26, 0, Math.PI * 2);
+            ctx.arc(44, -2, 21, 0, Math.PI * 2);
+            ctx.arc(62, 5, 16, 0, Math.PI * 2);
+            ctx.arc(-18, 5, 15, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+        var drift1 = (t * 6) % 1260 - 80;
+        var drift2 = ((t * 4 + 550) % 1260) - 80;
+        drawCloud(drift1, 95, 0.9);
+        drawCloud(drift2, 145, 0.7);
+
+        // 4. Dãy núi Đà Lạt lớp xa (nhấp nhô đỉnh Langbiang màu xanh tím sương mờ)
+        ctx.fillStyle = "rgba(182, 198, 214, 0.36)";
+        ctx.beginPath();
+        ctx.moveTo(0, 680);
+        ctx.lineTo(0, 480);
+        ctx.quadraticCurveTo(160, 430, 320, 465);
+        ctx.quadraticCurveTo(480, 495, 620, 415); // Đỉnh núi cao phía sau
+        ctx.quadraticCurveTo(730, 355, 810, 395); // Đỉnh nhọn kiểu Langbiang
+        ctx.quadraticCurveTo(940, 455, 1100, 420);
+        ctx.lineTo(1100, 680);
+        ctx.closePath();
+        ctx.fill();
+
+        // 5. Dãy đồi thông Đà Lạt lớp gần (xanh xô thơm nhạt, hòa với màu lá hồng)
+        ctx.fillStyle = "rgba(143, 173, 158, 0.28)";
+        ctx.beginPath();
+        ctx.moveTo(0, 680);
+        ctx.lineTo(0, 535);
+        ctx.quadraticCurveTo(210, 495, 430, 540);
+        ctx.quadraticCurveTo(680, 585, 890, 490);
+        ctx.quadraticCurveTo(1000, 445, 1100, 485);
+        ctx.lineTo(1100, 680);
+        ctx.closePath();
+        ctx.fill();
+
+        // 6. Lớp sương mù mờ ở chân núi cho dịu mắt, không làm chìm chữ bên trái
+        var mistGrad = ctx.createLinearGradient(0, 470, 0, 680);
+        mistGrad.addColorStop(0, "rgba(251, 247, 245, 0)");
+        mistGrad.addColorStop(1, "rgba(251, 247, 245, 0.85)");
+        ctx.fillStyle = mistGrad;
+        ctx.fillRect(0, 470, 1100, 210);
+
+        ctx.restore();
+    }
+
+    function render(now) {
+        if (!animStart) animStart = now;
+        var t = (now - animStart) / 1000;
+
+        ctx.clearRect(0, 0, 1100, 680);
+        drawDalatBackdrop(t);
+        // 1. Vẽ nền cỏ/đất nhẹ dưới gốc khóm hồng
+        var groundProgress = Math.min(1, t / 0.8);
+        if (groundProgress > 0) {
+            ctx.save();
+            var grad = ctx.createRadialGradient(820, 670, 5, 820, 670, 130 * groundProgress);
+            grad.addColorStop(0, "rgba(116, 148, 128, 0.32)");
+            grad.addColorStop(1, "rgba(116, 148, 128, 0)");
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.ellipse(820, 670, 130 * groundProgress, 18 * groundProgress, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        // 2. Vẽ các cành hồng vươn lên mượt mà
+        for (var i = 0; i < branches.length; i++) {
+            var b = branches[i];
+            var p = Math.max(0, Math.min(1, (t - b.delay) / b.dur));
+            if (p <= 0) continue;
+            // Easing mượt
+            var ep = 1 - Math.pow(1 - p, 2.2);
+
+            ctx.save();
+            ctx.strokeStyle = "#486956";
+            ctx.lineCap = "round";
+            ctx.lineWidth = b.w;
+            ctx.beginPath();
+            ctx.moveTo(b.x0, b.y0);
+            var steps = 18;
+            var maxStep = Math.ceil(steps * ep);
+            for (var s = 1; s <= maxStep; s++) {
+                var st = (s / steps) * ep;
+                var bx = (1 - st) * (1 - st) * b.x0 + 2 * (1 - st) * st * b.x1 + st * st * b.x2;
+                var by = (1 - st) * (1 - st) * b.y0 + 2 * (1 - st) * st * b.y1 + st * st * b.y2;
+                ctx.lineTo(bx, by);
             }
-            while (seed.canScale()) {
-                seed.scale(0.95);
-                $await(Jscex.Async.sleep(10));
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // 3. Vẽ lá hồng nảy ra
+        for (var j = 0; j < leaves.length; j++) {
+            var l = leaves[j];
+            var lp = Math.max(0, Math.min(1, (t - l.delay) / 0.5));
+            if (lp <= 0) continue;
+            var elp = 1 - Math.pow(1 - lp, 3);
+            drawLeaf(l, elp);
+        }
+
+        // 4. Vẽ các đóa hồng trắng & hồng nở bung + đung đưa nhẹ theo gió
+        for (var k = 0; k < roses.length; k++) {
+            var rObj = roses[k];
+            var rp = Math.max(0, Math.min(1, (t - rObj.delay) / 0.75));
+            if (rp <= 0) continue;
+            // Hiệu ứng nở bung đàn hồi nhẹ (backOut)
+            var c1 = 1.70158;
+            var c3 = c1 + 1;
+            var erp = 1 + c3 * Math.pow(rp - 1, 3) + c1 * Math.pow(rp - 1, 2);
+            var swayX = Math.sin(t * 1.4 + rObj.swayPhase) * 1.8;
+            var swayY = Math.cos(t * 1.1 + rObj.swayPhase) * 1.0;
+            drawSingleRose(rObj.x + swayX, rObj.y + swayY, rObj.maxR * Math.max(0, erp), rObj.palette, rObj.rot + Math.sin(t + rObj.swayPhase) * 0.05);
+        }
+
+        // 5. Cánh hoa hồng trắng & hồng bay lả tả sau khi khóm hồng nở (t > 2.6s)
+        if (t > 2.6) {
+            if (fallingPetals.length < 22 && rnd() < 0.08) {
+                spawnPetal();
             }
-            while (seed.canMove()) {
-                seed.move(0, 2);
-                foot.draw();
-                $await(Jscex.Async.sleep(10));
+            for (var m = fallingPetals.length - 1; m >= 0; m--) {
+                var pt = fallingPetals[m];
+                pt.x += pt.vx + Math.sin(t * 1.8 + pt.sway) * 0.45;
+                pt.y += pt.vy;
+                pt.rot += pt.vRot;
+                if (pt.y < 620) {
+                    pt.alpha = Math.min(0.9, pt.alpha + 0.03);
+                } else {
+                    pt.alpha -= 0.025;
+                }
+
+                if (pt.alpha <= 0 || pt.y > 675) {
+                    fallingPetals.splice(m, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = pt.alpha;
+                ctx.translate(pt.x, pt.y);
+                ctx.rotate(pt.rot);
+                ctx.fillStyle = pt.color;
+                ctx.strokeStyle = pt.stroke;
+                ctx.lineWidth = 0.6;
+                ctx.beginPath();
+                ctx.moveTo(0, -pt.size);
+                ctx.bezierCurveTo(pt.size * 0.85, -pt.size * 0.5, pt.size * 0.85, pt.size * 0.7, 0, pt.size);
+                ctx.bezierCurveTo(-pt.size * 0.85, pt.size * 0.7, -pt.size * 0.85, -pt.size * 0.5, 0, -pt.size);
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
             }
-        }));
+        }
 
-        var growAnimate = eval(Jscex.compile("async", function () {
-            do {
-                tree.grow();
-                $await(Jscex.Async.sleep(10));
-            } while (tree.canGrow());
-        }));
+        requestAnimationFrame(render);
+    }
 
-        var flowAnimate = eval(Jscex.compile("async", function () {
-            do {
-                tree.flower(2);
-                $await(Jscex.Async.sleep(10));
-            } while (tree.canFlower());
-        }));
+    function startExperience() {
+        if (started) return;
+        started = true;
+        document.getElementById('intro-overlay').classList.add('hide');
 
-        var moveAnimate = eval(Jscex.compile("async", function () {
-            tree.snapshot("p1", 240, 0, 610, 680);
-            while (tree.move("p1", 500, 0)) {
-                foot.draw();
-                $await(Jscex.Async.sleep(10));
-            }
-            foot.draw();
-            tree.snapshot("p2", 500, 0, 610, 680);
+        buildRoseBush();
+        requestAnimationFrame(render);
 
-            canvas.parent().css("background", "url(" + tree.toDataURL('image/png') + ")");
-            canvas.css("background", "#ffe");
-            $await(Jscex.Async.sleep(300));
-            canvas.css("background", "none");
-        }));
-
-        var jumpAnimate = eval(Jscex.compile("async", function () {
-            while (true) {
-                tree.ctx.clearRect(0, 0, width, height);
-                tree.jump();
-                foot.draw();
-                $await(Jscex.Async.sleep(25));
-            }
-        }));
-
-        // Ghi đè trực tiếp hàm đếm thời gian sang tiếng Việt, bỏ qua cache của functions.js
-window.timeElapse = function(date) {
-    var current = Date();
-    var seconds = (Date.parse(current) - Date.parse(date)) / 1000;
-    var days = Math.floor(seconds / (3600 * 24));
-    seconds = seconds % (3600 * 24);
-    var hours = Math.floor(seconds / 3600);
-    if (hours < 10) hours = "0" + hours;
-    seconds = seconds % 3600;
-    var minutes = Math.floor(seconds / 60);
-    if (minutes < 10) minutes = "0" + minutes;
-    seconds = seconds % 60;
-    if (seconds < 10) seconds = "0" + seconds;
-    var result =
-        '<span class="digit">' + days + '</span> ngày ' +
-        '<span class="digit">' + hours + '</span> giờ ' +
-        '<span class="digit">' + minutes + '</span> phút ' +
-        '<span class="digit">' + seconds + '</span> giây';
-    $("#clock").html(result);
-};
-
-        var textAnimate = eval(Jscex.compile("async", function () {
-            var together = new Date();
-            together.setFullYear(2026, 0, 1); // 15/12/2025 (tháng 12 là số 11)
-            together.setHours(0);
-            together.setMinutes(0);
-            together.setSeconds(0);
-            together.setMilliseconds(0);
-
-            $("#code").show().typewriter();
-            $("#clock-box").fadeIn(500);
-            while (true) {
-                timeElapse(together);
-                $await(Jscex.Async.sleep(1000));
-            }
-        }));
-
-        var runAsync = eval(Jscex.compile("async", function () {
-            $await(seedAnimate());
-            $await(growAnimate());
-            $await(flowAnimate());
-            $await(moveAnimate());
-
-            textAnimate().start();
-
-            $await(jumpAnimate());
-        }));
-
-        runAsync().start();
-    })();
+        // Sau 1.6s khi cành hồng bắt đầu nở hoa thì hiện lá thư & đồng hồ bên trái
+        setTimeout(function() {
+            document.getElementById('letter-box').classList.add('show');
+            document.getElementById('clock-box').classList.add('show');
+            updateClock();
+            setInterval(updateClock, 1000);
+            startTyping();
+        }, 1600);
+    }
     </script>
 </body>
 </html>
