@@ -184,27 +184,135 @@
             color: #b85d6f;
             margin: 0 2px;
         }
+        /* Hiệu ứng hạt rơi xuống đất ở Bước 1 */
+        .seed-falling {
+            animation: dropToGround 0.85s cubic-bezier(0.45, 0, 0.85, 0.6) forwards;
+        }
+        @keyframes dropToGround {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+            85% { transform: translate(270px, 285px) scale(0.45) rotate(140deg); opacity: 1; }
+            100% { transform: translate(270px, 295px) scale(0.25) rotate(180deg); opacity: 0; }
+        }
+
+        /* Khung cảnh 2 người tưới cây nằm đúng vị trí gốc khóm hồng (góc phải dưới) */
+        #watering-scene {
+            position: absolute;
+            right: 125px;
+            bottom: 12px;
+            z-index: 9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(12px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        #watering-scene.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        #watering-scene.fade-out {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.1s ease;
+        }
+        .water-hint {
+            margin-top: -6px;
+            background: rgba(255, 253, 252, 0.9);
+            border: 1px solid rgba(219, 168, 178, 0.55);
+            padding: 6px 16px;
+            border-radius: 99px;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 20px;
+            font-style: italic;
+            font-weight: 700;
+            color: #9e4758;
+            box-shadow: 0 6px 18px rgba(184, 93, 111, 0.12);
+            animation: floatHint 2s ease-in-out infinite;
+        }
+        @keyframes floatHint {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+        .tilting-can {
+            transform: rotate(28deg) translate(6px, -4px);
+        }
+        .flowing-water {
+            opacity: 1 !important;
+            animation: dashWater 0.45s linear infinite;
+        }
+        @keyframes dashWater {
+            to { stroke-dashoffset: -16; }
+        }
     </style>
 </head>
 <body>
     <div id="main">
         <!-- Nút mở đầu hình đóa hồng trắng phớt hồng -->
-        <div id="intro-overlay" onclick="startExperience()">
-            <div class="seal-btn">
+        <!-- Bước 1: Chạm hạt giống / nụ hồng để rơi xuống đất -->
+        <div id="intro-overlay" onclick="dropSeed()">
+            <div class="seal-btn" id="seed-btn">
                 <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
-                    <!-- Lá xanh xô thơm -->
                     <path d="M18 46 C10 42, 10 32, 20 34 C24 35, 25 41, 18 46 Z" fill="#7a9e87"/>
                     <path d="M46 46 C54 42, 54 32, 44 34 C40 35, 39 41, 46 46 Z" fill="#7a9e87"/>
-                    <!-- Cánh hồng ngoài trắng kem -->
                     <circle cx="32" cy="30" r="17" fill="#ffffff" stroke="#e8c5cd" stroke-width="1.2"/>
                     <path d="M32 13 C22 13, 15 21, 16 30 C17 39, 25 46, 32 46 C39 46, 47 39, 48 30 C49 21, 42 13, 32 13 Z" fill="#fff9fa" stroke="#e5b8c2" stroke-width="1"/>
-                    <!-- Lớp cánh giữa phớt hồng -->
                     <path d="M32 18 C25 18, 20 24, 21 30 C22 36, 27 41, 32 41 C37 41, 42 36, 43 30 C44 24, 39 18, 32 18 Z" fill="#fce4ea" stroke="#dfa7b4" stroke-width="1"/>
-                    <!-- Nhụy xoắn trung tâm -->
                     <path d="M32 23 C28 23, 25 26, 26 30 C27 34, 30 36, 33 35 C36 34, 38 30, 36 27 C34 24, 30 25, 30 28 C30 30, 32 31, 33 30" stroke="#c96b7e" stroke-width="1.5" stroke-linecap="round" fill="none"/>
                 </svg>
             </div>
-            <div class="seal-hint">Chạm vào đóa hồng để mở...</div>
+            <div class="seal-hint" id="seed-hint">Chạm vào nụ hồng để gieo hạt...</div>
+        </div>
+
+        <!-- Bước 2: Bóng 2 người (anh & em) cùng cầm bình tưới ở góc phải dưới -->
+        <div id="watering-scene" onclick="waterSeed()">
+            <svg id="couple-svg" width="320" height="230" viewBox="0 0 320 230" fill="none">
+                <!-- Gò đất nhỏ & hạt mầm đang nằm dưới đất -->
+                <path d="M165 215 Q220 196 285 215 Z" fill="#8c6d62" opacity="0.45"/>
+                <ellipse cx="222" cy="204" rx="6" ry="4" fill="#d9899e"/>
+                <!-- Mầm non sẽ nhú lên khi bấm tưới -->
+                <path id="tiny-sprout" d="M222 204 Q217 192 210 189 M222 204 Q228 192 235 189" stroke="#5c8a6d" stroke-width="2.5" stroke-linecap="round" opacity="0"/>
+
+                <!-- Bóng chàng trai (bên trái, cao hơn) -->
+                <g fill="#5e4b4f" opacity="0.82">
+                    <circle cx="88" cy="78" r="16"/>
+                    <path d="M64 148 C64 114, 72 100, 88 100 C104 100, 112 114, 112 148 L108 212 L94 212 L91 162 L85 212 L71 212 Z"/>
+                    <!-- Tay vươn ra cầm quai bình tưới -->
+                    <path d="M104 116 L146 136" stroke="#5e4b4f" stroke-width="9" stroke-linecap="round"/>
+                </g>
+
+                <!-- Bóng cô gái (bên phải, thấp hơn một chút, tóc buộc/xoã mềm) -->
+                <g fill="#7a5c63" opacity="0.85">
+                    <circle cx="128" cy="90" r="14.5"/>
+                    <path d="M114 86 Q106 105 112 120" stroke="#7a5c63" stroke-width="6" stroke-linecap="round"/>
+                    <!-- Váy chữ A dịu dàng -->
+                    <path d="M112 110 C112 105, 144 105, 144 110 L154 176 L138 176 L136 212 L124 212 L122 176 L118 212 L106 212 L110 176 Z"/>
+                    <!-- Tay cùng nắm quai bình tưới -->
+                    <path d="M136 118 L156 138" stroke="#7a5c63" stroke-width="8" stroke-linecap="round"/>
+                </g>
+
+                <!-- Chiếc bình tưới chung của 2 người (sẽ nghiêng khi bấm) -->
+                <g id="watering-can" style="transform-origin: 162px 142px; transition: transform 0.6s ease;">
+                    <!-- Quai cầm -->
+                    <path d="M142 132 Q132 132 132 144 Q132 154 146 154" stroke="#b85d6f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                    <!-- Thân bình màu hồng đất / kem ấm -->
+                    <rect x="145" y="130" width="32" height="26" rx="5" fill="#e899ac" stroke="#b85d6f" stroke-width="1.5"/>
+                    <!-- Vòi tưới -->
+                    <path d="M177 148 L204 134 L207 139 L177 154 Z" fill="#df8298" stroke="#b85d6f" stroke-width="1.2"/>
+                    <ellipse cx="206" cy="136.5" rx="3" ry="6" transform="rotate(25 206 136.5)" fill="#fce4ea" stroke="#b85d6f" stroke-width="1.2"/>
+                </g>
+
+                <!-- Các tia nước lấp lánh rơi xuống hạt (ẩn sẵn, hiện khi bấm tưới) -->
+                <g id="water-streams" opacity="0">
+                    <line x1="210" y1="145" x2="218" y2="195" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+                    <line x1="215" y1="142" x2="224" y2="196" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3" stroke-linecap="round"/>
+                    <line x1="206" y1="148" x2="212" y2="192" stroke="#bae6fd" stroke-width="1.8" stroke-dasharray="3 4" stroke-linecap="round"/>
+                </g>
+            </svg>
+            <div class="water-hint" id="water-hint">Chạm vào bình để hai đứa cùng tưới cây nhé 🤍</div>
         </div>
 
         <!-- Khung thư tay bên trái -->
@@ -672,22 +780,55 @@
         requestAnimationFrame(render);
     }
 
-    function startExperience() {
-        if (started) return;
-        started = true;
-        document.getElementById('intro-overlay').classList.add('hide');
+    var stepState = 0; // 0: chờ gieo hạt, 1: chờ tưới nước, 2: đang nở cây
 
-        buildRoseBush();
-        requestAnimationFrame(render);
+    // Bước 1: Bấm vào nụ hồng -> nụ rơi xuống vị trí gốc cây bên phải dưới -> hiện bóng 2 người cầm bình
+    function dropSeed() {
+        if (stepState !== 0) return;
+        stepState = 1;
 
-        // Sau 1.6s khi cành hồng bắt đầu nở hoa thì hiện lá thư & đồng hồ bên trái
+        document.getElementById('seed-hint').style.opacity = '0';
+        document.getElementById('seed-btn').classList.add('seed-falling');
+
         setTimeout(function() {
-            document.getElementById('letter-box').classList.add('show');
-            document.getElementById('clock-box').classList.add('show');
-            updateClock();
-            setInterval(updateClock, 1000);
-            startTyping();
-        }, 1600);
+            document.getElementById('intro-overlay').classList.add('hide');
+            document.getElementById('watering-scene').classList.add('active');
+        }, 780);
+    }
+
+    // Bước 2: Bấm vào bình tưới -> bình nghiêng, nước chảy, mầm nhú lên -> mờ dần bóng 2 người & mọc cây hoa hồng
+    function waterSeed() {
+        if (stepState !== 1) return;
+        stepState = 2;
+
+        document.getElementById('water-hint').style.opacity = '0';
+        document.getElementById('watering-can').classList.add('tilting-can');
+        document.getElementById('water-streams').classList.add('flowing-water');
+
+        // Sau 0.7s tưới nước thì mầm xanh nhú lên khỏi đất
+        setTimeout(function() {
+            var sprout = document.getElementById('tiny-sprout');
+            sprout.style.transition = 'opacity 0.5s ease';
+            sprout.style.opacity = '1';
+        }, 700);
+
+        // Sau 1.6s khi tưới xong -> làm mờ bóng 2 người & bắt đầu mọc khóm hoa hồng + bầu trời Đà Lạt
+        setTimeout(function() {
+            document.getElementById('watering-scene').classList.add('fade-out');
+            document.getElementById('water-streams').classList.remove('flowing-water');
+
+            buildRoseBush();
+            requestAnimationFrame(render);
+
+            // Hiện lá thư & đồng hồ bên trái khi cây bắt đầu nở hoa
+            setTimeout(function() {
+                document.getElementById('letter-box').classList.add('show');
+                document.getElementById('clock-box').classList.add('show');
+                updateClock();
+                setInterval(updateClock, 1000);
+                startTyping();
+            }, 1500);
+        }, 1650);
     }
     </script>
 </body>
