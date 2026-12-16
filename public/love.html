@@ -1,0 +1,302 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="vi" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gửi em ❤️</title>
+    <link type="text/css" rel="stylesheet" href="./file/default.css">
+    <script type="text/javascript" src="./file/jquery.min.js"></script>
+    <script type="text/javascript" src="./file/jscex.min.js"></script>
+    <script type="text/javascript" src="./file/jscex-parser.js"></script>
+    <script type="text/javascript" src="./file/jscex-jit.js"></script>
+    <script type="text/javascript" src="./file/jscex-builderbase.min.js"></script>
+    <script type="text/javascript" src="./file/jscex-async.min.js"></script>
+    <script type="text/javascript" src="./file/jscex-async-powerpack.min.js"></script>
+    <script type="text/javascript" src="./file/functions.js" charset="utf-8"></script>
+    <script type="text/javascript" src="./file/love.js" charset="utf-8"></script>
+    <style type="text/css">
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffe;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        #main {
+            width: 1100px;
+            height: 680px;
+            transform-origin: center center;
+            flex-shrink: 0;
+        }
+        #wrap {
+            position: relative;
+            width: 1100px;
+            height: 680px;
+            margin: 0 auto;
+        }
+        /* Căn chỉnh lại vị trí & kích thước chữ lời nhắn cho cân đối bên trái */
+        #text {
+            width: 450px;
+            height: 400px;
+            left: 55px;
+            top: 85px;
+            position: absolute;
+        }
+        #code {
+            display: none;
+            font-size: 18px;
+            line-height: 32px;
+            font-weight: 500;
+        }
+        /* Căn chỉnh lại hộp đồng hồ đếm ngày */
+        #clock-box {
+            position: absolute;
+            left: 55px;
+            top: 525px;
+            font-size: 24px;
+            display: none;
+        }
+        #clock {
+            margin-left: 0;
+            margin-top: 8px;
+            font-size: 22px;
+            color: #333;
+        }
+        #clock .digit {
+            font-size: 46px;
+            font-weight: bold;
+            color: #d62828;
+        }
+    </style>
+</head>
+<body>
+    <div id="main">
+        <div id="error">Trình duyệt của bạn không hỗ trợ HTML5. Vui lòng mở bằng Chrome, Safari hoặc Edge nhé!</div>
+        
+        <div id="wrap">
+            <div id="text">
+                <div id="code">
+                    <font color="#D62828">
+                        <span class="say">Gửi em, Bé Na cute bambu phomai ❤️</span><br>
+                        <span class="say">Từ chuyến đi Đà Lạt hôm ấy đến giờ,</span><br>
+                        <span class="say">Cảm ơn em đã luôn bên cạnh và đồng hành cùng anh.</span><br>
+                        <span class="say">Dù công việc có bận rộn thế nào,</span><br>
+                        <span class="say">Chỉ cần nghĩ đến em là anh lại thấy bình yên.</span><br>
+                        <span class="say">Chúc em luôn xinh đẹp, vui vẻ và rạng rỡ mỗi ngày nhé!</span><br>
+                        <span class="say"><span class="space"></span>-- Thương em --</span>
+                    </font>
+                    <br /><br />
+                </div>
+            </div>
+
+            <div id="clock-box">
+                <span class="STYLE1"></span><font color="#2B9348" style="font-weight: 600;">Chúng ta đã bên nhau</font>
+                <span class="STYLE1">được...</span>
+                <div id="clock"></div>
+            </div>
+
+            <canvas id="canvas" width="1100" height="680"></canvas>
+        </div>
+    </div>
+
+    <script>
+    // Tự động co giãn khung 1100x680 vừa khít mọi kích thước màn hình (PC, iPad, Điện thoại)
+    function resizeStage() {
+        var main = document.getElementById('main');
+        var scaleX = window.innerWidth / 1100;
+        var scaleY = window.innerHeight / 680;
+        var scale = Math.min(scaleX, scaleY, 1.15);
+        main.style.transform = 'scale(' + scale + ')';
+    }
+    window.addEventListener('resize', resizeStage);
+    resizeStage();
+
+    (function(){
+        var canvas = $('#canvas');
+        if (!canvas[0].getContext) {
+            $("#error").show();
+            return false;
+        }
+
+        var width = 1100;
+        var height = 680;
+        canvas.attr("width", width);
+        canvas.attr("height", height);
+        var opts = {
+            seed: {
+                x: width / 2 - 20,
+                color: "rgb(190, 26, 37)",
+                scale: 2
+            },
+            branch: [
+                [535, 680, 570, 250, 500, 200, 30, 100, [
+                    [540, 500, 455, 417, 340, 400, 13, 100, [
+                        [450, 435, 434, 430, 394, 395, 2, 40]
+                    ]],
+                    [550, 445, 600, 356, 680, 345, 12, 100, [
+                        [578, 400, 648, 409, 661, 426, 3, 80]
+                    ]],
+                    [539, 281, 537, 248, 534, 217, 3, 40],
+                    [546, 397, 413, 247, 328, 244, 9, 80, [
+                        [427, 286, 383, 253, 371, 205, 2, 40],
+                        [498, 345, 435, 315, 395, 330, 4, 60]
+                    ]],
+                    [546, 357, 608, 252, 678, 221, 6, 100, [
+                        [590, 293, 646, 277, 648, 271, 2, 80]
+                    ]]
+                ]] 
+            ],
+            bloom: {
+                num: 700,
+                width: 1080,
+                height: 650,
+            },
+            footer: {
+                width: 1200,
+                height: 5,
+                speed: 10,
+            }
+        }
+
+        var tree = new Tree(canvas[0], width, height, opts);
+        var seed = tree.seed;
+        var foot = tree.footer;
+        var hold = 1;
+
+        // Xử lý click/chạm chuẩn xác kể cả khi khung hình bị thu nhỏ trên mobile
+        function getCanvasCoords(e) {
+            var rect = canvas[0].getBoundingClientRect();
+            var clientX = e.clientX || (e.originalEvent && e.originalEvent.touches && e.originalEvent.touches[0].clientX);
+            var clientY = e.clientY || (e.originalEvent && e.originalEvent.touches && e.originalEvent.touches[0].clientY);
+            var scaleX = width / rect.width;
+            var scaleY = height / rect.height;
+            return {
+                x: (clientX - rect.left) * scaleX,
+                y: (clientY - rect.top) * scaleY
+            };
+        }
+
+        canvas.on("click touchstart", function(e) {
+            var pos = getCanvasCoords(e);
+            if (seed.hover(pos.x, pos.y)) {
+                hold = 0; 
+                canvas.off("click touchstart mousemove");
+                canvas.removeClass('hand');
+            }
+        }).mousemove(function(e){
+            var pos = getCanvasCoords(e);
+            canvas.toggleClass('hand', seed.hover(pos.x, pos.y));
+        });
+
+        var seedAnimate = eval(Jscex.compile("async", function () {
+            seed.draw();
+            while (hold) {
+                $await(Jscex.Async.sleep(10));
+            }
+            while (seed.canScale()) {
+                seed.scale(0.95);
+                $await(Jscex.Async.sleep(10));
+            }
+            while (seed.canMove()) {
+                seed.move(0, 2);
+                foot.draw();
+                $await(Jscex.Async.sleep(10));
+            }
+        }));
+
+        var growAnimate = eval(Jscex.compile("async", function () {
+            do {
+                tree.grow();
+                $await(Jscex.Async.sleep(10));
+            } while (tree.canGrow());
+        }));
+
+        var flowAnimate = eval(Jscex.compile("async", function () {
+            do {
+                tree.flower(2);
+                $await(Jscex.Async.sleep(10));
+            } while (tree.canFlower());
+        }));
+
+        var moveAnimate = eval(Jscex.compile("async", function () {
+            tree.snapshot("p1", 240, 0, 610, 680);
+            while (tree.move("p1", 500, 0)) {
+                foot.draw();
+                $await(Jscex.Async.sleep(10));
+            }
+            foot.draw();
+            tree.snapshot("p2", 500, 0, 610, 680);
+
+            canvas.parent().css("background", "url(" + tree.toDataURL('image/png') + ")");
+            canvas.css("background", "#ffe");
+            $await(Jscex.Async.sleep(300));
+            canvas.css("background", "none");
+        }));
+
+        var jumpAnimate = eval(Jscex.compile("async", function () {
+            while (true) {
+                tree.ctx.clearRect(0, 0, width, height);
+                tree.jump();
+                foot.draw();
+                $await(Jscex.Async.sleep(25));
+            }
+        }));
+
+        // Ghi đè trực tiếp hàm đếm thời gian sang tiếng Việt, bỏ qua cache của functions.js
+window.timeElapse = function(date) {
+    var current = Date();
+    var seconds = (Date.parse(current) - Date.parse(date)) / 1000;
+    var days = Math.floor(seconds / (3600 * 24));
+    seconds = seconds % (3600 * 24);
+    var hours = Math.floor(seconds / 3600);
+    if (hours < 10) hours = "0" + hours;
+    seconds = seconds % 3600;
+    var minutes = Math.floor(seconds / 60);
+    if (minutes < 10) minutes = "0" + minutes;
+    seconds = seconds % 60;
+    if (seconds < 10) seconds = "0" + seconds;
+    var result =
+        '<span class="digit">' + days + '</span> ngày ' +
+        '<span class="digit">' + hours + '</span> giờ ' +
+        '<span class="digit">' + minutes + '</span> phút ' +
+        '<span class="digit">' + seconds + '</span> giây';
+    $("#clock").html(result);
+};
+
+        var textAnimate = eval(Jscex.compile("async", function () {
+            var together = new Date();
+            together.setFullYear(2026, 0, 1); // 15/12/2025 (tháng 12 là số 11)
+            together.setHours(0);
+            together.setMinutes(0);
+            together.setSeconds(0);
+            together.setMilliseconds(0);
+
+            $("#code").show().typewriter();
+            $("#clock-box").fadeIn(500);
+            while (true) {
+                timeElapse(together);
+                $await(Jscex.Async.sleep(1000));
+            }
+        }));
+
+        var runAsync = eval(Jscex.compile("async", function () {
+            $await(seedAnimate());
+            $await(growAnimate());
+            $await(flowAnimate());
+            $await(moveAnimate());
+
+            textAnimate().start();
+
+            $await(jumpAnimate());
+        }));
+
+        runAsync().start();
+    })();
+    </script>
+</body>
+</html>
