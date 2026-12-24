@@ -5,13 +5,12 @@ import Link from "next/link";
 
 // ✍️ TÙY CHỈNH NỘI DUNG LÁ THƯ NGAY TẠI ĐÂY
 const LETTER_CONFIG = {
-  title: "Gửi em, Bé Na 🎄🤍",
+  title: "Gửi em, Bé BUBU CUTE cụa a 🎄🤍",
   paragraphs: [
-    "Noel năm nay thật đặc biệt vì có em bên cạnh.",
-    "Cảm ơn em đã luôn mang lại sự ấm áp và bình yên cho anh, từ những ngày ở Đà Lạt cho đến tận hôm nay.",
-    "Chúc cô gái của anh một mùa Giáng Sinh thật vui, thật nhiều hoa hồng trắng – hồng phấn và luôn rạng rỡ nhé!",
+    "Yêu em 100 xị hè",
+    "chúc em luôn vui vẻ, hạnh phúc, xinh đẹp và ít phá ck nhiều xị hè.",
   ],
-  signature: "— Thương em nhiều —",
+  signature: "— yêu em nhiều —",
   date: "Noel 2026",
 };
 
