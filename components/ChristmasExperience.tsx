@@ -11,9 +11,11 @@ const LETTER_CONFIG = {
   paragraphs: [
     "Yêu em 100 xị hè",
     "chúc em luôn vui vẻ, hạnh phúc, xinh đẹp và ít phá ck nhiều xị hè.",
+    "Cảm ơn em đã luôn bên cạnh a, yêu thương a, quan tâm anh nhèo hè",
+    "Hy vọng em sẽ lun hạnh phúc, và sẽ luôn yêu a như a yêu em nhé.",
   ],
-  signature: "— yêu em nhiều —",
-  date: "Noel 2026",
+  signature: "Nguyễn Xuân Tuấn Kiệt — yêu em nhiều —",
+  date: "3/1/2026",
 };
 
 type Stage = "roof" | "diving" | "inside" | "bloom" | "envelope" | "opened";
