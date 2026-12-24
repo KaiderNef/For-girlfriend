@@ -1,16 +1,25 @@
-export default function LovePage() {
+"use client";
+import { useState } from "react";
+import ChristmasExperience from "@/components/ChristmasExperience";
+// import SlideCuCuaBro from "@/components/...";
+
+export default function Page() {
+  const [mode, setMode] = useState<"christmas" | "dalat">("christmas");
+
+  if (mode === "christmas") {
+    return <ChristmasExperience onBackToOldSlide={() => setMode("dalat")} />;
+  }
+
   return (
-    <main style={{ width: "100vw", height: "100vh", margin: 0, padding: 0, overflow: "hidden", backgroundColor: "#ffe" }}>
-      <iframe
-        src="/love.html"
-        title="Gửi em ❤️"
-        style={{
-          width: "100%",
-          height: "100%",
-          border: "none",
-          display: "block",
-        }}
-      />
-    </main>
+    <div className="relative h-screen w-screen">
+      {/* Nút quay lại trang Noel ở slide cũ */}
+      <button
+        onClick={() => setMode("christmas")}
+        className="fixed left-5 top-5 z-50 rounded-full bg-rose-500 px-4 py-2 text-sm text-white shadow"
+      >
+        🎄 Qua trang Noel
+      </button>
+      {/* <SlideCuCuaBro /> */}
+    </div>
   );
 }
